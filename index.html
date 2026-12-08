@@ -481,7 +481,7 @@ button.fw:hover{background:var(--surface-3)}
 .ev-a{flex:1;min-width:0;word-break:break-word}
 .ev-a.free{font-size:16px;line-height:1.45;white-space:pre-wrap}
 .ev-row b.ok{color:#176B3A}.ev-row b.bad{color:#C8282C}
-.ev-row.ok .ev-a{color:#176B3A}.ev-row.bad .ev-a{color:#C8282C}
+.ev-row.ok .ev-a{color:#176B3A}.ev-row.bad .ev-a{color:var(--ink)}.ev-row.bad .ev-a .gap.bad,.ev-row.bad .ev-a u.ev-bad{color:#C8282C}
 .ev-sol{padding:16px 22px;font-size:22px;font-weight:700;color:#176B3A;background:#E3F4EA}
 /* ===== 🎙️ Live-Quiz ===== */
 .qz-page{max-width:980px}
@@ -804,6 +804,8 @@ u.fx-sig{text-decoration:underline;text-decoration-thickness:2px;text-underline-
 .ev-parts{font-size:13px;color:var(--ink-2)}
 .nb{white-space:nowrap}
 .why{margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink-2);background:var(--surface-2);padding:8px 12px;border-radius:12px;text-align:left}
+.ev-sol .why,.ev-sol .why *{font-weight:500;color:var(--ink-2);background:var(--surface-2);text-decoration:none;box-shadow:none}
+.ev-sol .why .nb{background:none}
 .qz-why{display:block;margin-top:4px;color:var(--ink-2)}
 .explain{margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink-2);background:var(--surface-2);padding:8px 12px;border-radius:12px;text-align:left}
 .q-sec.focus{bottom:auto;top:18px;left:20px;transform:none;background:#FDF1D6;color:#8A5E06}
@@ -1170,6 +1172,35 @@ details.lgd .legend{width:100%}
 .wk-tip{margin-top:10px;font-size:14px;background:var(--surface);border-radius:12px;padding:8px 12px;color:var(--ink-2)}
 
 @media (max-width:600px){ .fb.long{flex-wrap:wrap} .fb.long .fb-msg{flex:1 1 100%;max-width:none} .fb.long .fb-btns{margin-left:auto} }
+
+/* 08.12.2026: Auswertung – Fehler finden ohne Durchstreichen, Akzent dezent, fehlende Wörter, Fehler-Erklärung, Vokabel-Tabelle */
+.ev-tag{display:inline-block;font-size:12px;font-weight:600;color:var(--ink-3);background:var(--surface-2);border-radius:8px;padding:2px 8px;margin-right:6px;vertical-align:middle;font-family:var(--sans)}
+.ev-acc{text-decoration:underline dotted #9AA3B2 2px;text-underline-offset:4px;cursor:help}
+.ev-miss{color:var(--bad);font-weight:700;margin:0 1px;cursor:help}
+.ev-why{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--ink-2);font-weight:500}
+.ev-tipline{margin:10px 0 0;background:var(--surface-2);padding:8px 12px;border-radius:12px;font-size:14px}
+.hw-vocab .hw-help{margin-bottom:6px}
+.hw-vrow{display:grid;grid-template-columns:28px 1fr minmax(160px,42%);gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.hw-vrow:first-of-type{border-top:0}
+.hw-vrow .hw-in{margin:0}
+.hw-vde{display:flex;flex-direction:column;line-height:1.3}
+.hw-vt{font-size:12.5px;font-weight:600;color:var(--accent);text-transform:none}
+.hw-vh{font-size:13px;color:var(--ink-3)}
+.ev-vwrap{padding:8px 10px;overflow-x:auto}
+.ev-vt{width:100%;border-collapse:collapse;font-size:14.5px}
+.ev-vt th{font-size:12.5px;color:var(--ink-3);text-align:left;font-weight:600;padding:4px 8px}
+.ev-vt td{padding:5px 8px;border-top:1px solid var(--line);vertical-align:top}
+.ev-vde{display:flex;gap:8px;align-items:flex-start;min-width:150px}
+.ev-vde > span:last-child{display:flex;flex-direction:column}
+.ev-vc.ok{background:var(--ok-soft)} .ev-vc.bad{background:var(--bad-soft)}
+.ev-vc.has-why{cursor:pointer}
+.ev-vc .ev-i{font-size:11px;margin-left:3px;opacity:.7}
+.ev-vc .ev-note,.ev-vsol .ev-note{font-size:11.5px;color:var(--ink-3);font-weight:500}
+.ev-vsol{color:#176B3A}
+.ev-vwhy{font-size:12px;color:var(--ink-2);font-weight:500;margin-top:2px;line-height:1.3}
+@media (max-width:640px){ .hw-vrow{grid-template-columns:24px 1fr;} .hw-vrow .hw-in{grid-column:2;font-size:16px} .ev-vt{font-size:14px} .ev-vde{min-width:120px} }
+
+.hw-ihelp{font-size:13px;color:var(--ink-3);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -3302,12 +3333,12 @@ const CLOZE = [{"id":"cz001","text":"¿Me ___ la cuenta, por favor?","answers":[
 {"id":"pa025","text":"¿Qué ___ ayer?","answers":["hiciste"],"de":"Was hast du gestern gemacht?","topic":"past","level":2,"explain":"„ayer“ → hiciste (hacer).","cat":"g_pasado","hint":"(hacer, tú)","opts":["hiciste","has hecho","haces","hizo"],"es":"¿Qué hiciste ayer?","pron":"KE i-THIS-te a-JER"},
 {"id":"pa026","text":"¿Qué ___ hoy?","answers":["has hecho"],"de":"Was hast du heute gemacht?","topic":"past","level":2,"explain":"„hoy“ → has hecho.","cat":"g_pasado","hint":"(hacer, tú)","opts":["has hecho","hiciste","haces","ha hecho"],"es":"¿Qué has hecho hoy?","pron":"KE as E-tscho OI"},
 {"id":"cz049","text":"¿Cuánto ___ el spray nasal?","answers":["cuesta"],"de":"Wie viel kostet das Nasenspray?","topic":"v","level":1,"explain":"costar: o wird zu ue → cuesta. Mehrere Dinge: cuestan.","cat":"s_einkaufen","hint":"(costar)","opts":["cuesta","costa","cuestan","cuesto"],"es":"¿Cuánto cuesta el spray nasal?","pron":"KWAN-to KWES-ta el SPRAI na-SSAL"},
-{"id":"pa027","text":"Hoy ___ la aspiradora.","answers":["he pasado"],"de":"Heute habe ich staubgesaugt.","topic":"past","level":1,"explain":"hoy läuft noch → he comido-Form (Perfecto).","cat":"g_pasado","hint":"(pasar, yo)","opts":["he pasado","pasé","paso","ha pasado"],"why":"hoy läuft noch → he comido-Form (Perfecto).","es":"Hoy he pasado la aspiradora.","pron":"OI e pa-SSA-do la as-pi-ra-DO-ra"},
-{"id":"pa028","text":"Ayer ___ el salón.","answers":["ordené"],"de":"Gestern habe ich das Wohnzimmer aufgeräumt.","topic":"past","level":1,"explain":"ayer ist vorbei → comí-Form (Indefinido).","cat":"g_pasado","hint":"(ordenar, yo)","opts":["ordené","he ordenado","ordeno","ordenó"],"why":"ayer ist vorbei → comí-Form (Indefinido). -ar-Verb, ich-Form auf -é.","es":"Ayer ordené el salón.","pron":"a-JER or-de-NE el sa-LON"},
-{"id":"pa029","text":"Todavía no ___ los platos.","answers":["he fregado"],"de":"Ich habe das Geschirr noch nicht gespült.","topic":"past","level":2,"explain":"todavía no → he comido-Form (Perfecto).","cat":"g_pasado","hint":"(fregar, yo)","opts":["he fregado","fregué","friego","ha fregado"],"why":"todavía no: bis jetzt noch nicht passiert → he comido-Form (Perfecto).","es":"Todavía no he fregado los platos.","pron":"to-da-BI-a NO e fre-GA-do los PLA-tos"},
-{"id":"pa030","text":"El sábado pasado ___ toda la casa.","answers":["limpiamos"],"de":"Letzten Samstag haben wir das ganze Haus geputzt.","topic":"past","level":2,"explain":"el sábado pasado ist abgeschlossen → comí-Form (Indefinido).","cat":"g_pasado","hint":"(limpiar, nosotros)","opts":["limpiamos","hemos limpiado","limpiaron","limpiasteis"],"why":"el sábado pasado ist abgeschlossen → comí-Form (Indefinido). Die wir-Form ist wie im Präsens, das Signalwort entscheidet.","es":"El sábado pasado limpiamos toda la casa.","pron":"el SA-ba-do pa-SSA-do lim-PJA-mos TO-da la KA-ssa"},
-{"id":"pa031","text":"¿Ya ___ la cama?","answers":["has hecho"],"de":"Hast du schon das Bett gemacht?","topic":"past","level":2,"explain":"ya → he comido-Form (Perfecto).","cat":"g_pasado","hint":"(hacer, tú)","opts":["has hecho","hiciste","haces","ha hecho"],"why":"ya (schon) fragt bis jetzt → he comido-Form (Perfecto). hacer → hecho ist unregelmäßig.","es":"¿Ya has hecho la cama?","pron":"JA as E-tscho la KA-ma"},
-{"id":"pa032","text":"Anoche ___ la basura.","answers":["sacó"],"de":"Gestern Abend hat er den Müll rausgebracht.","topic":"past","level":2,"explain":"anoche ist vorbei → comí-Form (Indefinido).","cat":"g_pasado","hint":"(sacar, él)","opts":["sacó","ha sacado","saca","saqué"],"why":"anoche ist vorbei → comí-Form (Indefinido). -ar-Verb, er-Form auf -ó.","es":"Anoche sacó la basura.","pron":"a-NO-tsche sa-KO la ba-SSU-ra"}];
+{"id":"pa027","text":"Hoy ___ la aspiradora.","answers":["he pasado"],"de":"Heute habe ich staubgesaugt.","topic":"past","level":1,"explain":"hoy läuft noch → Perfecto: he pasado.","cat":"g_pasado","hint":"(pasar, yo)","opts":["he pasado","pasé","paso","ha pasado"],"why":"hoy läuft noch → Perfecto: he pasado.","es":"Hoy he pasado la aspiradora.","pron":"OI e pa-SSA-do la as-pi-ra-DO-ra"},
+{"id":"pa028","text":"Ayer ___ el salón.","answers":["ordené"],"de":"Gestern habe ich das Wohnzimmer aufgeräumt.","topic":"past","level":1,"explain":"ayer ist vorbei → Indefinido: ordené.","cat":"g_pasado","hint":"(ordenar, yo)","opts":["ordené","he ordenado","ordeno","ordenó"],"why":"ayer ist vorbei → Indefinido: ordené. -ar-Verb, ich-Form auf -é.","es":"Ayer ordené el salón.","pron":"a-JER or-de-NE el sa-LON"},
+{"id":"pa029","text":"Todavía no ___ los platos.","answers":["he fregado"],"de":"Ich habe das Geschirr noch nicht gespült.","topic":"past","level":2,"explain":"todavía no → Perfecto: he fregado.","cat":"g_pasado","hint":"(fregar, yo)","opts":["he fregado","fregué","friego","ha fregado"],"why":"todavía no: bis jetzt noch nicht passiert → Perfecto: he fregado.","es":"Todavía no he fregado los platos.","pron":"to-da-BI-a NO e fre-GA-do los PLA-tos"},
+{"id":"pa030","text":"El sábado pasado ___ toda la casa.","answers":["limpiamos"],"de":"Letzten Samstag haben wir das ganze Haus geputzt.","topic":"past","level":2,"explain":"el sábado pasado ist abgeschlossen → Indefinido: limpiamos.","cat":"g_pasado","hint":"(limpiar, nosotros)","opts":["limpiamos","hemos limpiado","limpiaron","limpiasteis"],"why":"el sábado pasado ist abgeschlossen → Indefinido: limpiamos. Die wir-Form ist wie im Präsens, das Signalwort entscheidet.","es":"El sábado pasado limpiamos toda la casa.","pron":"el SA-ba-do pa-SSA-do lim-PJA-mos TO-da la KA-ssa"},
+{"id":"pa031","text":"¿Ya ___ la cama?","answers":["has hecho"],"de":"Hast du schon das Bett gemacht?","topic":"past","level":2,"explain":"ya → Perfecto: has hecho.","cat":"g_pasado","hint":"(hacer, tú)","opts":["has hecho","hiciste","haces","ha hecho"],"why":"ya (schon) fragt bis jetzt → Perfecto: has hecho. hacer → hecho ist unregelmäßig.","es":"¿Ya has hecho la cama?","pron":"JA as E-tscho la KA-ma"},
+{"id":"pa032","text":"Anoche ___ la basura.","answers":["sacó"],"de":"Gestern Abend hat er den Müll rausgebracht.","topic":"past","level":2,"explain":"anoche ist vorbei → Indefinido: sacó.","cat":"g_pasado","hint":"(sacar, él)","opts":["sacó","ha sacado","saca","saqué"],"why":"anoche ist vorbei → Indefinido: sacó. -ar-Verb, er-Form auf -ó.","es":"Anoche sacó la basura.","pron":"a-NO-tsche sa-KO la ba-SSU-ra"}];
 const HOMEWORK = [{"id":"hw2026_11_19","title":"Vergangenheit, Sie oder sie, Füllwörter","from":"19.11.2026","minutes":"30–45 Min.","parts":[{"id":"A","type":"cloze","title":"Lückentext","help":"Setz die richtige Vergangenheitsform ein.","items":[{"p":"Hoy ___ paella.","hint":"(comer, yo)","a":["he comido"]},
 {"p":"Ayer ___ en un restaurante italiano.","hint":"(cenar, nosotros)","a":["cenamos"]},
 {"p":"Esta semana ___ mucho.","hint":"(trabajar, ella)","a":["ha trabajado"]},
@@ -3349,40 +3380,64 @@ const HOMEWORK = [{"id":"hw2026_11_19","title":"Vergangenheit, Sie oder sie, Fü
 {"say":"El sábado pasado fuimos a la playa.","a":["El sábado pasado fuimos a la playa."]},
 {"say":"¿Tiene una mesa para dos?","a":["¿Tiene una mesa para dos?"]},
 {"say":"Es que no tengo tiempo.","a":["Es que no tengo tiempo."]}]}]},
-{"id":"hw2026_12_01","title":"usted & ustedes, Vergangenheit, Haushalt","from":"01.12.2026","minutes":"25–35 Min.","parts":[{"id":"A","type":"cloze","title":"Lückentext","help":"Setz die Vergangenheit ein: he comido-Form oder comí-Form.","items":[{"p":"Hoy todavía no ___.","hint":"(desayunar, yo)","de":"Heute habe ich noch nicht gefrühstückt.","a":["he desayunado"],"why":"hoy und todavía no: Der Tag läuft noch → he comido-Form (Perfecto)."},
-{"p":"Ayer ___ con mis padres.","hint":"(cenar, yo)","de":"Gestern habe ich mit meinen Eltern zu Abend gegessen.","a":["cené"],"why":"ayer ist vorbei → comí-Form (Indefinido). -ar-Verb, ich-Form auf -é."},
-{"p":"El lunes pasado ___ en casa de Ana.","hint":"(comer, yo)","de":"Letzten Montag habe ich bei Ana gegessen.","a":["comí"],"why":"el lunes pasado ist abgeschlossen → comí-Form (Indefinido). -er-Verb, ich-Form auf -í."},
-{"p":"Anoche ___ al cine.","hint":"(ir, yo)","de":"Gestern Abend bin ich ins Kino gegangen.","a":["fui"],"why":"anoche ist vorbei → comí-Form (Indefinido). ir ist unregelmäßig: fui."},
-{"p":"¿Ya ___ la cuenta?","hint":"(pagar, vosotros)","de":"Habt ihr die Rechnung schon bezahlt?","a":["habéis pagado"],"why":"ya (schon) fragt bis jetzt → he comido-Form (Perfecto). ihr-Form von haber: habéis."},
-{"p":"Ayer ___ la cuenta.","hint":"(pagar, vosotros)","de":"Gestern habt ihr die Rechnung bezahlt.","a":["pagasteis"],"why":"ayer → comí-Form (Indefinido). ihr-Form endet immer auf -steis."},
-{"p":"El sábado pasado ___ paella.","hint":"(comer, vosotros)","de":"Letzten Samstag habt ihr Paella gegessen.","a":["comisteis"],"why":"el sábado pasado ist abgeschlossen → comí-Form (Indefinido). -er-Verb: comisteis."},
-{"p":"Esta semana ___ la casa dos veces.","hint":"(limpiar, nosotros)","de":"Diese Woche haben wir das Haus zweimal geputzt.","a":["hemos limpiado"],"why":"esta semana läuft noch → he comido-Form (Perfecto)."}]},
-{"id":"B","type":"translate","title":"Übersetzen","help":"Schreib den Satz auf Spanisch.","items":[{"p":"Haben Sie schon gegessen?","hint":"(du fragst eine ältere Dame, höflich)","a":["¿Ya ha comido?","¿Ya ha comido usted?","¿Ha comido ya?","¿Usted ya ha comido?"],"why":"eine Person höflich = Verb wie er/sie (ha). ya (schon) → he comido-Form (Perfecto)."},
-{"p":"Haben Sie schon gegessen?","hint":"(du fragst ein älteres Ehepaar, höflich)","a":["¿Ya han comido?","¿Ya han comido ustedes?","¿Han comido ya?","¿Ustedes ya han comido?"],"why":"mehrere Personen höflich = Verb wie sie, Mehrzahl (han). ya (schon) → he comido-Form (Perfecto)."},
+{"id":"hw2026_12_01","title":"usted & ustedes, Vergangenheit, Haushalt","from":"01.12.2026","minutes":"25–35 Min.","parts":[{"id":"A","type":"cloze","title":"Lückentext","help":"Setz die Vergangenheit ein: he comido-Form oder comí-Form.","items":[{"p":"Hoy todavía no ___.","hint":"(desayunar, yo)","de":"Heute habe ich noch nicht gefrühstückt.","a":["he desayunado"],"why":"hoy und todavía no: Der Tag läuft noch → Perfecto: he desayunado."},
+{"p":"Ayer ___ con mis padres.","hint":"(cenar, yo)","de":"Gestern habe ich mit meinen Eltern zu Abend gegessen.","a":["cené"],"why":"ayer ist vorbei → Indefinido: cené. -ar-Verb, ich-Form auf -é."},
+{"p":"El lunes pasado ___ en casa de Ana.","hint":"(comer, yo)","de":"Letzten Montag habe ich bei Ana gegessen.","a":["comí"],"why":"el lunes pasado ist abgeschlossen → Indefinido: comí. -er-Verb, ich-Form auf -í."},
+{"p":"Anoche ___ al cine.","hint":"(ir, yo)","de":"Gestern Abend bin ich ins Kino gegangen.","a":["fui"],"why":"anoche ist vorbei → Indefinido: fui. ir ist unregelmäßig."},
+{"p":"¿Ya ___ la cuenta?","hint":"(pagar, vosotros)","de":"Habt ihr die Rechnung schon bezahlt?","a":["habéis pagado"],"why":"ya (schon) fragt bis jetzt → Perfecto: habéis pagado. ihr-Form von haber: habéis."},
+{"p":"Ayer ___ la cuenta.","hint":"(pagar, vosotros)","de":"Gestern habt ihr die Rechnung bezahlt.","a":["pagasteis"],"why":"ayer ist vorbei → Indefinido: pagasteis. ihr-Form endet immer auf -steis."},
+{"p":"El sábado pasado ___ paella.","hint":"(comer, vosotros)","de":"Letzten Samstag habt ihr Paella gegessen.","a":["comisteis"],"why":"el sábado pasado ist abgeschlossen → Indefinido: comisteis."},
+{"p":"Esta semana ___ la casa dos veces.","hint":"(limpiar, nosotros)","de":"Diese Woche haben wir das Haus zweimal geputzt.","a":["hemos limpiado"],"why":"esta semana läuft noch → Perfecto: hemos limpiado. „limpiamos“ wäre Präsens oder Indefinido."}]},
+{"id":"B","type":"translate","title":"Übersetzen","help":"Schreib den Satz auf Spanisch.","items":[{"p":"Haben Sie schon gegessen?","hint":"(du fragst eine ältere Dame, höflich)","a":["¿Ya ha comido?","¿Ya ha comido usted?","¿Ha comido ya?","¿Usted ya ha comido?"],"why":"eine Person höflich = Verb wie er/sie (ha). ya (schon) → Perfecto: ha comido."},
+{"p":"Haben Sie schon gegessen?","hint":"(du fragst ein älteres Ehepaar, höflich)","a":["¿Ya han comido?","¿Ya han comido ustedes?","¿Han comido ya?","¿Ustedes ya han comido?"],"why":"mehrere Personen höflich = Verb wie sie, Mehrzahl (han). ya (schon) → Perfecto: han comido."},
 {"p":"Noch nicht.","hint":"(kurze Antwort auf „¿Ya has comido?“)","a":["Todavía no.","Aún no."]},
-{"p":"Gestern habe ich das Wohnzimmer aufgeräumt.","a":["Ayer ordené el salón.","Ayer recogí el salón."],"why":"ayer → comí-Form (Indefinido). ordenar: -ar → ordené; recoger: -er → recogí."},
-{"p":"Heute habe ich staubgesaugt.","a":["Hoy he pasado la aspiradora."],"why":"hoy läuft noch → he comido-Form (Perfecto)."},
+{"p":"Gestern habe ich das Wohnzimmer aufgeräumt.","a":["Ayer ordené el salón.","Ayer recogí el salón."],"why":"ayer ist vorbei → Indefinido: ordené (ordenar, -ar → -é) oder recogí (recoger, -er → -í)."},
+{"p":"Heute habe ich staubgesaugt.","a":["Hoy he pasado la aspiradora."],"why":"hoy läuft noch → Perfecto: he pasado."},
 {"p":"Wie viel kostet das?","a":["¿Cuánto cuesta?","¿Cuánto cuesta esto?","¿Cuánto cuesta eso?"],"note":"costar: o wird zu ue → cuesta."}]},
 {"id":"C","type":"mc","title":"Antippen","help":"Welche Antwort passt?","items":[{"p":"„Wie heißen Sie?“","hint":"(zu einer Person)","o":["¿Cómo se llama?","¿Cómo se llaman?","¿Cómo te llamas?","¿Cómo os llamáis?"],"c":0,"note":"eine Person höflich = Verb wie er/sie."},
 {"p":"„Wie heißen Sie?“","hint":"(zu zwei Personen)","o":["¿Cómo se llama?","¿Cómo se llaman?","¿Cómo te llamas?","¿Cómo os llamáis?"],"c":1,"note":"mehrere Personen höflich = Verb wie sie, Mehrzahl."},
 {"p":"„Sprechen Sie Deutsch?“","hint":"(zu einer Person)","o":["¿Habla alemán?","¿Hablan alemán?","¿Hablas alemán?","¿Habláis alemán?"],"c":0,"note":"eine Person höflich = Verb wie er/sie."},
 {"p":"„Sprechen Sie Deutsch?“","hint":"(zu einem Ehepaar)","o":["¿Habla alemán?","¿Hablan alemán?","¿Hablas alemán?","¿Habláis alemán?"],"c":1,"note":"mehrere Personen höflich = Verb wie sie, Mehrzahl."},
 {"p":"Señor y señora Ruiz, ¿dónde ___?","de":"Herr und Frau Ruiz, wo wohnen Sie?","o":["viven","vive","vivís","vivimos"],"c":0,"note":"zwei Personen, höflich (Sie) = Verb wie sie, Mehrzahl: viven."},
-{"p":"Ayer ___ en un restaurante.","de":"Gestern habe ich in einem Restaurant gegessen.","o":["comí","comió","he comido","como"],"c":0,"why":"ayer → comí-Form (Indefinido), ich-Form auf -í."},
-{"p":"Ayer ___ con Ana.","de":"Gestern habe ich mit Ana gesprochen.","o":["hablé","habló","hablo","he hablado"],"c":0,"why":"ayer → comí-Form (Indefinido). -ar-Verb, ich-Form auf -é."},
-{"p":"Esta semana ___ dos películas.","de":"Diese Woche habt ihr zwei Filme gesehen.","o":["habéis visto","visteis","han visto","hemos visto"],"c":0,"why":"esta semana läuft noch → he comido-Form (Perfecto). ver → visto ist unregelmäßig."}]},
-{"id":"E","type":"order","title":"Sätze ordnen","help":"Tippe die Wörter in der richtigen Reihenfolge an.","items":[{"de":"Ich habe noch nicht staubgesaugt.","a":["Todavía no he pasado la aspiradora."],"why":"todavía no → he comido-Form (Perfecto)."},
+{"p":"Ayer ___ en un restaurante.","de":"Gestern habe ich in einem Restaurant gegessen.","o":["comí","comió","he comido","como"],"c":0,"why":"ayer ist vorbei → Indefinido: comí. -er-Verb, ich-Form auf -í."},
+{"p":"Ayer ___ con Ana.","de":"Gestern habe ich mit Ana gesprochen.","o":["hablé","habló","hablo","he hablado"],"c":0,"why":"ayer ist vorbei → Indefinido: hablé. -ar-Verb, ich-Form auf -é."},
+{"p":"Esta semana ___ dos películas.","de":"Diese Woche habt ihr zwei Filme gesehen.","o":["habéis visto","visteis","han visto","hemos visto"],"c":0,"why":"esta semana läuft noch → Perfecto: habéis visto. ver → visto ist unregelmäßig."}]},
+{"id":"E","type":"order","title":"Sätze ordnen","help":"Tippe die Wörter in der richtigen Reihenfolge an.","items":[{"de":"Ich habe noch nicht staubgesaugt.","a":["Todavía no he pasado la aspiradora."],"why":"todavía no: bis jetzt noch nicht passiert → Perfecto: he pasado."},
 {"de":"Wie viel kostet das Nasenspray?","a":["¿Cuánto cuesta el spray nasal?"]},
-{"de":"Gestern habt ihr in einer sehr guten Bar gegessen.","a":["Ayer comisteis en un bar muy bueno."],"why":"ayer → comí-Form (Indefinido), ihr-Form auf -steis."}]},
-{"id":"F","type":"fix","title":"Fehler finden","help":"In jedem Satz steckt genau ein Fehler. Schreib den Satz richtig.","items":[{"p":"Ayer he limpiado la cocina.","de":"Gestern habe ich die Küche geputzt.","a":["Ayer limpié la cocina."],"why":"ayer ist abgeschlossen → comí-Form (Indefinido)."},
-{"p":"Hoy fregué los platos.","de":"Heute habe ich das Geschirr gespült.","a":["Hoy he fregado los platos."],"why":"hoy läuft noch → he comido-Form (Perfecto)."},
+{"de":"Gestern habt ihr in einer sehr guten Bar gegessen.","a":["Ayer comisteis en un bar muy bueno."],"why":"ayer ist vorbei → Indefinido: comisteis. ihr-Form auf -steis."}]},
+{"id":"F","type":"fix","title":"Fehler finden","help":"In jedem Satz steckt genau ein Fehler. Schreib den Satz richtig.","items":[{"p":"Ayer he limpiado la cocina.","de":"Gestern habe ich die Küche geputzt.","a":["Ayer limpié la cocina."],"why":"ayer ist abgeschlossen → Indefinido: limpié."},
+{"p":"Hoy fregué los platos.","de":"Heute habe ich das Geschirr gespült.","a":["Hoy he fregado los platos."],"why":"hoy läuft noch → Perfecto: he fregado."},
 {"p":"Señora Ruiz, ¿hablas inglés?","de":"Frau Ruiz, sprechen Sie Englisch?","a":["Señora Ruiz, ¿habla inglés?","Señora Ruiz, ¿habla usted inglés?"],"note":"eine Person höflich = Verb wie er/sie."},
-{"p":"El año pasado fuistes a Sevilla.","de":"Letztes Jahr seid ihr nach Sevilla gefahren.","a":["El año pasado fuisteis a Sevilla."],"why":"ihr-Form der comí-Form endet immer auf -steis. „fuistes“ hört man oft, ist aber falsch."}]},
-{"id":"G","type":"dictation","title":"Hören und schreiben","help":"Hör dir den Satz an (gern mehrmals) und schreib ihn auf.","items":[{"say":"Todavía no he desayunado.","a":["Todavía no he desayunado."],"why":"todavía no → he comido-Form (Perfecto)."},
-{"say":"Ayer fui al supermercado.","a":["Ayer fui al supermercado."],"why":"ayer → comí-Form (Indefinido), ir: fui."},
+{"p":"El año pasado fuistes a Sevilla.","de":"Letztes Jahr seid ihr nach Sevilla gefahren.","a":["El año pasado fuisteis a Sevilla."],"why":"el año pasado ist abgeschlossen → Indefinido: fuisteis. Die ihr-Form endet immer auf -steis, „fuistes“ hört man oft, ist aber falsch."}]},
+{"id":"G","type":"dictation","title":"Hören und schreiben","help":"Hör dir den Satz an (gern mehrmals) und schreib ihn auf.","items":[{"say":"Todavía no he desayunado.","a":["Todavía no he desayunado."],"why":"todavía no: bis jetzt noch nicht passiert → Perfecto: he desayunado."},
+{"say":"Ayer fui al supermercado.","a":["Ayer fui al supermercado."],"why":"ayer ist vorbei → Indefinido: fui. ir ist unregelmäßig."},
 {"say":"¿Cuánto cuesta la aspiradora?","a":["¿Cuánto cuesta la aspiradora?"]}]},
-{"id":"D","type":"free","title":"Kurzer Text","help":"Schreib 4–5 Sätze auf Spanisch: Was hast du diese Woche im Haushalt gemacht, und was hast du letztes Wochenende gemacht? Mindestens zweimal he comido-Form (hoy, esta semana, todavía no) und mindestens zweimal comí-Form (ayer, el sábado pasado).","need":{"perf":2,"past":2},"items":[{"p":"Mein Haushalt und mein Wochenende","a":["Esta semana he limpiado la cocina y he pasado la aspiradora. Todavía no he ordenado mi habitación. El sábado pasado fui al mercado y compré fruta. Por la noche cené con unos amigos."]}]}],"freeFix":{}}];
-const SENT_WHY = {"haus01":"hoy läuft noch → he comido-Form (Perfecto).","haus02":"ayer ist vorbei → comí-Form (Indefinido). -ar-Verb, ich-Form auf -é: ordené.","haus04":"todavía no: bis jetzt noch nicht passiert → he comido-Form (Perfecto).","haus07":"esta mañana gehört zu heute → he comido-Form (Perfecto). hacer → hecho ist unregelmäßig.","haus08":"el sábado pasado ist abgeschlossen → comí-Form (Indefinido). Die wir-Form limpiamos ist wie im Präsens, das Signalwort entscheidet.","yatod01":"ya und todavía no fragen bis jetzt → he comido-Form (Perfecto).","yatod04":"ya (schon) bis jetzt → he comido-Form (Perfecto). hacer → hecho ist unregelmäßig.","einkauf18":"Ergebnis bis jetzt → he comido-Form (Perfecto). costar → costado."};
+{"id":"D","type":"free","title":"Kurzer Text","help":"Schreib 4–5 Sätze auf Spanisch: Was hast du diese Woche im Haushalt gemacht, und was hast du letztes Wochenende gemacht? Mindestens zweimal he comido-Form (hoy, esta semana, todavía no) und mindestens zweimal comí-Form (ayer, el sábado pasado).","need":{"perf":2,"past":2},"items":[{"p":"Mein Haushalt und mein Wochenende","a":["Esta semana he limpiado la cocina y he pasado la aspiradora. Todavía no he ordenado mi habitación. El sábado pasado fui al mercado y compré fruta. Por la noche cené con unos amigos."]}]}],"freeFix":{}},
+{"id":"hw2026_12_08","title":"Vokabeln, Zeiten, Wiederholung","from":"08.12.2026","minutes":"20–25 Min.","parts":[{"id":"A","type":"vocab","title":"Vokabeln","help":"Schreib das spanische Wort, bei Nomen mit Artikel.","items":[{"p":"das Wohnzimmer","a":["el salón","la sala de estar"]},
+{"p":"das Zimmer","a":["la habitación","el cuarto"]},
+{"p":"der Staubsauger","a":["la aspiradora","el aspirador"]},
+{"p":"das Frühstück","a":["el desayuno"]},
+{"p":"die Rechnung (im Restaurant)","a":["la cuenta"]},
+{"p":"ich frühstücke","hint":"(desayunar, yo)","a":["desayuno","yo desayuno"]},
+{"p":"du sprichst","hint":"(hablar, tú)","a":["hablas","tú hablas"]},
+{"p":"sie wohnen (Mehrzahl)","hint":"(vivir, ellos)","a":["viven","ellos viven","ellas viven"]}]},
+{"id":"B","type":"vocab","title":"Vokabeln mit Zeit und Person","help":"Schreib die Verbform. Die Zeitangabe zeigt dir, welche Vergangenheit passt.","items":[{"time":"heute","p":"ich habe gefrühstückt","hint":"(desayunar, yo)","a":["he desayunado"],"why":"hoy läuft noch → Perfecto: he desayunado."},
+{"time":"gestern","p":"ich habe gegessen","hint":"(comer, yo)","a":["comí"],"why":"ayer ist vorbei → Indefinido: comí. -er-Verb, ich-Form auf -í."},
+{"time":"gestern","p":"du hast bezahlt","hint":"(pagar, tú)","a":["pagaste"],"why":"ayer ist vorbei → Indefinido: pagaste."},
+{"time":"diese Woche","p":"wir haben geputzt","hint":"(limpiar, nosotros)","a":["hemos limpiado"],"why":"esta semana läuft noch → Perfecto: hemos limpiado. „limpiamos“ wäre Präsens oder Indefinido."},
+{"time":"gestern","p":"ihr seid gegangen","hint":"(ir, vosotros)","a":["fuisteis"],"why":"ayer ist vorbei → Indefinido: fuisteis. ir ist unregelmäßig: fui, fuiste, fue, fuimos, fuisteis, fueron."},
+{"time":"heute","p":"ihr habt gesprochen","hint":"(hablar, vosotros)","a":["habéis hablado"],"why":"hoy läuft noch → Perfecto: habéis hablado."},
+{"time":"letztes Jahr","p":"sie haben gewohnt (Mehrzahl)","hint":"(vivir, ellos)","a":["vivieron"],"why":"el año pasado ist abgeschlossen → Indefinido: vivieron."},
+{"time":"gestern","p":"er hat aufgeräumt","hint":"(ordenar, él)","a":["ordenó","recogió"],"why":"ayer ist vorbei → Indefinido: ordenó."}]},
+{"id":"C","type":"cloze","title":"Wiederholung","help":"Gemischt: Lücken füllen, antippen, übersetzen und hören.","items":[{"type":"cloze","help":"Setz die passende Vergangenheit ein.","p":"Esta semana ___ la cocina.","hint":"(limpiar, yo)","de":"Diese Woche habe ich die Küche geputzt.","a":["he limpiado"],"why":"esta semana läuft noch → Perfecto: he limpiado."},
+{"type":"cloze","help":"Setz die passende Vergangenheit ein.","p":"Ayer ___ al supermercado.","hint":"(ir, nosotros)","de":"Gestern sind wir in den Supermarkt gegangen.","a":["fuimos"],"why":"ayer ist vorbei → Indefinido: fuimos. ir ist unregelmäßig."},
+{"type":"cloze","help":"Setz die passende Vergangenheit ein.","p":"¿Ya ___ la cama?","hint":"(hacer, tú)","de":"Hast du das Bett schon gemacht?","a":["has hecho"],"why":"ya fragt bis jetzt → Perfecto: has hecho. hacer → hecho ist unregelmäßig."},
+{"type":"mc","help":"Welche Antwort passt?","p":"„Wo wohnen Sie?“","hint":"(zu einer Person)","o":["¿Dónde vive?","¿Dónde viven?","¿Dónde vives?","¿Dónde vivís?"],"c":0,"note":"eine Person höflich = Verb wie er/sie: vive."},
+{"type":"mc","help":"Welche Form passt?","p":"El mes pasado ___ a Sevilla.","hint":"(ir, yo)","de":"Letzten Monat bin ich nach Sevilla gefahren.","o":["fui","he ido","voy","fue"],"c":0,"why":"el mes pasado ist abgeschlossen → Indefinido: fui."},
+{"type":"translate","help":"Schreib den Satz auf Spanisch.","p":"Haben Sie schon gefrühstückt?","hint":"(du fragst eine ältere Dame, höflich)","a":["¿Ya ha desayunado?","¿Ha desayunado ya?","¿Ya ha desayunado usted?","¿Usted ya ha desayunado?","¿Ha desayunado usted ya?","¿Ha desayunado ya usted?","¿Usted ha desayunado ya?"],"why":"ya → Perfecto: ha desayunado. Eine Person höflich = Verb wie er/sie."},
+{"type":"translate","help":"Schreib den Satz auf Spanisch.","p":"Noch nicht.","hint":"(kurze Antwort auf „¿Ya has comido?“)","a":["Todavía no.","Aún no.","No, todavía no.","No, aún no."]},
+{"type":"dictation","help":"Hör dir den Satz an (gern mehrmals) und schreib ihn auf.","say":"Ayer limpié el salón.","a":["Ayer limpié el salón."],"why":"ayer ist vorbei → Indefinido: limpié. -ar-Verb, ich-Form auf -é."}]}]}];
+const SENT_WHY = {"haus01":"hoy läuft noch → Perfecto: he pasado.","haus02":"ayer ist vorbei → Indefinido: ordené. -ar-Verb, ich-Form auf -é.","haus04":"todavía no: bis jetzt noch nicht passiert → Perfecto: he fregado.","haus07":"esta mañana gehört zu heute → Perfecto: he hecho. hacer → hecho ist unregelmäßig.","haus08":"el sábado pasado ist abgeschlossen → Indefinido: limpiamos. Die wir-Form ist wie im Präsens, das Signalwort entscheidet.","yatod01":"ya und todavía no fragen bis jetzt → Perfecto: has comido.","yatod04":"ya (schon) bis jetzt → Perfecto: he hecho. hacer → hecho ist unregelmäßig.","einkauf18":"Ergebnis bis jetzt → Perfecto: ha costado. costar → costado."};
 const LERNWEG = {"units":[{"id":"hola","emoji":"👋","name":"Begrüßen & Vorstellen","short":"¡Hola! Me llamo … · ser & estar","start":"ich18","words":["w_saludos","w_pronombres"],"sents":["s_ich","s_antworten"],"grammar":["g_serestar","g_du","g_aussprache"],"verbs":["ser","estar","tener","entender"]},
 {"id":"cafe","emoji":"☕","name":"Im Café bestellen","short":"Quería un café · me gusta","words":["w_bebidas","w_restaurante"],"sents":["s_cafe","s_nein"],"grammar":["g_gustar"],"verbs":["querer","tomar","beber","pagar"]},
 {"id":"zeit","emoji":"🔢","name":"Zahlen, Uhrzeit & Verabreden","short":"¿Qué hora es? · voy a …","words":["w_zahlen","w_uhrzeit","w_kalender","w_monate"],"sents":["s_verabreden"],"grammar":["g_hora","g_futuro"],"verbs":["poder","venir"]},
@@ -3549,8 +3604,8 @@ const LIVE_IMPF = {"ser":[["era","E-ra"],
   ["salíamos","sa-LI-a-mos"],
   ["salíais","sa-LI-ais"],
   ["salían","sa-LI-an"]]};
-const STAND = "06.12.2026";
-const BUILD = "0ed9c348d5";
+const STAND = "08.12.2026";
+const BUILD = "ddd1f7f8f1";
 const LOGO = "data:image/jpeg;base64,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";
 
 const CLOUD = {"cfg":{"apiKey":"AIzaSyBBFF2squOw3gLcvqjTE9seE1L4D4Emy_g","authDomain":"svenolingo.firebaseapp.com","projectId":"svenolingo","storageBucket":"svenolingo.firebasestorage.app","messagingSenderId":"252077969505","appId":"1:252077969505:web:e2bf221a4d7864bc29da20"},"admin":"YJhmNYq7J6ek6W3SN8zxKqDO6bo2","names":{"h4TxYatjg2S1rMa0p5HM5qgzIBn2":"Klara","Sr3uCID4jgO0V03km1EVr0yP5jV2":"Noah","Jv0Zx0XgE8YVlPECUtTwixgHEC53":"Tabitha"}};
@@ -3676,7 +3731,7 @@ function maybeCelebrate(){
 }
 
 
-/* ================= 🎯 SCHWACHSTELLEN GEZIELT WIEDERHOLEN (seit 19.11.2026) =================
+/* ================= 📌 SCHWACHSTELLEN GEZIELT WIEDERHOLEN (seit 19.11.2026) =================
    Ein Fokus entsteht, wenn derselbe Eintrag in 7 Tagen 2× falsch war oder dasselbe Muster 3× (über
    mindestens 2 Einträge). Er läuft 4 Übungstage und endet früher, wenn er an 2 Tagen je 3× richtig war.
    Gespeichert in STATS.fx (online im Konto, sonst lokal). */
@@ -3884,6 +3939,20 @@ const stripAcc = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /* ================= ✍️ TIPPEN: PRÜFUNG MIT TOLERANZ (seit 19.11.2026) =================
    Reihenfolge: genau → nur Akzente → Subjektpronomen dazu/weg (nur das passende) → Varianten mit Hinweis
    (perdona & Co.) → kleiner Tippfehler (ab 5 Buchstaben, nie wenn ein anderes echtes Wort herauskommt). */
+/* zusätzlich richtig (08.12.2026): aún = todavía, ¿Cuánto vale? / ¿Cuánto es? = ¿Cuánto cuesta?, acá statt aquí */
+const VALE_HINT = "Auch richtig. Im Alltag hört man oft ¿Cuánto vale?";
+const ALT_RULES = [
+  [/^cuánto cuesta( esto| eso)?$/, "cuánto es", VALE_HINT],
+  [/\bcuánto cuesta\b/, "cuánto vale", VALE_HINT],
+  [/\bcuánto cuestan\b/, "cuánto valen", VALE_HINT],
+  [/(^|\s)todavía(?=\s|$)/, "$1aún", "Auch richtig. aún = todavía."],
+  [/(^|\s)aquí(?=\s|$)/, "$1acá", "Geht. In Spanien sagt man meist aquí, acá eher in Lateinamerika."]];
+function altVariants(cand){
+  const n = normT(cand), out = [];
+  ALT_RULES.forEach(([re, rep, hint]) => { if (re.test(n)) out.push({ txt: n.replace(re, rep), hint }); });
+  return out;
+}
+function altEquivalent(a, b){ const nb = stripAcc(normT(b)); return altVariants(a).some(v => stripAcc(v.txt) === nb) || altVariants(b).some(v => stripAcc(v.txt) === stripAcc(normT(a))); }
 const PRON_P = { yo: [0], tu: [1], el: [2], ella: [2], usted: [2], nosotros: [3], nosotras: [3], vosotros: [4], vosotras: [4], ellos: [5], ellas: [5], ustedes: [5] };
 const FORM_P = {};                 // erstes Wort jeder Verbform (ohne Akzent) → Personen
 const FORM_INDEX = {};             // einwortige Verbform (ohne Akzent) → [{verb, tense, person}]
@@ -3906,6 +3975,8 @@ function sameFamily(a, b){ const x = stripAcc(normT(a)), y = stripAcc(normT(b));
 /* -n / -s am Ende oder ein anderer Endvokal ändert im Spanischen Person, Zahl oder Zeit (llama/llaman, ordeno/ordené) – nie ein Tippfehler */
 function endChange(a, b){
   if (a === b + "n" || b === a + "n" || a === b + "s" || b === a + "s") return true;
+  // „fuistes“ statt „fuisteis“: typischer Fehler bei der ihr-Form, nie ein Tippfehler (08.12.2026)
+  if ((/steis$/.test(a) && /stes$/.test(b)) || (/steis$/.test(b) && /stes$/.test(a))) return true;
   // nur der letzte Vokal anders (ordeno/ordené, hablo/habla): andere Person oder Zeit, kein Tippfehler
   return a.length === b.length && a.slice(0, -1) === b.slice(0, -1) && /[aeiou]$/.test(a) && /[aeiou]$/.test(b);
 }
@@ -3921,12 +3992,26 @@ function dl(a, b){
   }
   return d[m][n];
 }
+/* Person aus der Endung, für Verben außerhalb der Tabellen (nur zur Pronomen-Prüfung) */
+function guessP(w){
+  w = normT(w); const S = (...a) => new Set(a);
+  if (/(asteis|isteis|áis|éis|ís)$/.test(w)) return S(4);
+  if (/(aste|iste)$/.test(w)) return S(1);
+  if (/(amos|emos|imos)$/.test(w)) return S(3);
+  if (/(aron|ieron|an|en)$/.test(w)) return S(5);
+  if (/[éí]$/.test(w)) return S(0);
+  if (/ó$/.test(w)) return S(2);
+  if (/o$/.test(w)) return S(0);
+  if (/(as|es)$/.test(w)) return S(1);
+  if (/[ae]$/.test(w)) return S(2);
+  return null;
+}
 /* Varianten einer Eingabe/Lösung ohne Subjektpronomen. Bei der Eingabe nur, wenn das Pronomen zur Verbform passt. */
 function pronVariants(s, strict){
   const out = [{ txt: s, off: 0 }]; const t = s.split(" ");
   if (t.length < 2) return out;
   const p = PRON_P[stripAcc(t[0])]; if (!p) return out;
-  const ps = FORM_P[stripAcc(t[1])];
+  const ps = FORM_P[stripAcc(t[1])] || guessP(t[1]);
   if (!strict || (ps && p.some(x => ps.has(x)))) out.push({ txt: t.slice(1).join(" "), off: 1 });
   return out;
 }
@@ -3952,6 +4037,12 @@ function checkText(cands, input, item){
     if (g.txt === cv.txt) return soft({ res: "exact", sol: c.raw }, c);
     if (stripAcc(g.txt) === stripAcc(cv.txt)) return soft({ res: "accent", sol: c.raw }, c);
   }
+  // aún = todavía, ¿Cuánto vale?/¿Cuánto es? = ¿Cuánto cuesta?, acá statt aquí (08.12.2026)
+  if (!checkText._a) for (const c of C) for (const v of altVariants(c.raw)){
+    checkText._a = true; let r; try { r = checkText([v.txt], input, item); } finally { checkText._a = false; }
+    if (r.res === "exact" || r.res === "alt") return { res: "alt", sol: c.raw, hint: v.hint };
+    if (r.res === "accent") return { res: "accent", sol: v.txt };
+  }
   const also = item && ALSO_OK[item.es];
   if (also) for (const [list, hint] of also) if (list.some(w => stripAcc(normT(w)) === stripAcc(got))) return { res: "alt", sol: cands[0], hint };
   // kleiner Tippfehler
@@ -3975,11 +4066,11 @@ function typeAnswers(item){
 }
 function typeCheckInfo(item, input){ return checkText(typeAnswers(item), input, item); }
 function typeCheck(item, input){ return typeCheckInfo(item, input).res; }
-/* ================= 💡 WARUM bei der Vergangenheit (Svens Dauer-Regel vom 01.12.2026) =================
-   Muster: Signalwort → Zeit → Grund, bei Bedarf plus Endung. Begriffe wie im Merkblatt:
-   „he comido-Form (Perfecto)“ und „comí-Form (Indefinido)“. Handgemachte Inhalte bringen „why“ mit,
-   sonst entsteht der Satz aus Signalwort, Zeitform, Verbgruppe und Person. */
-const FORM_NAME = { perf: "he comido-Form (Perfecto)", past: "comí-Form (Indefinido)" };
+/* ================= 💡 WARUM bei der Vergangenheit (Svens Dauer-Regel vom 01.12.2026, seit 08.12. mit echter Form) =================
+   Muster: Signalwort → Zeit: echte Form. Bei Bedarf plus Endung, z. B. „ayer ist vorbei → Indefinido: cené. -ar-Verb, ich-Form auf -é.“
+   Die Sammelbegriffe „he comido-Form“/„comí-Form“ stehen nur noch in Grammatik-Erklärungen und im Merkblatt.
+   Handgemachte Inhalte bringen „why“ mit, sonst entsteht der Satz aus Signalwort, Zeitform, Verbgruppe und Person. */
+const FORM_NAME = { perf: "Perfecto", past: "Indefinido" };
 const PAST_SIGNALS = [
   [/\btodav[íi]a no\b/i, "perf", m => m + ": bis jetzt noch nicht passiert"],
   [/\bhoy\b/i, "perf", m => m + " läuft noch"],
@@ -4028,7 +4119,7 @@ function pastNote(inf, tense, person, form){
   const ar = /ar$/.test(inf); const grp = ar ? "-ar-Verb" : /er$/.test(inf) ? "-er-Verb" : "-ir-Verb";
   if (person === 0){
     const sp = /car$/.test(inf) ? " (c → qu)" : /gar$/.test(inf) ? " (g → gu)" : /zar$/.test(inf) ? " (z → c)" : "";
-    return `${grp}, ich-Form auf ${ar ? "-é" : "-í"}${sp}${form ? ": " + form : ""}.`;
+    return `${grp}, ich-Form auf ${ar ? "-é" : "-í"}${sp}.`;
   }
   if (person === 1) return `${grp}, du-Form auf ${ar ? "-aste" : "-iste"}.`;
   if (person === 2) return `${grp}, er/sie-Form auf ${ar ? "-ó" : "-ió"}.`;
@@ -4044,11 +4135,16 @@ function formTense(form){
 }
 function pastWhy(o){
   if (o.why) return o.why;
-  if (o.both) return "Ohne Zeitangabe geht beides: he comido-Form und comí-Form.";
+  if (o.both){
+    const fs = (o.forms || []).map(f => ({ f, t: formTense(f).tense }));
+    const pf = fs.find(x => x.t === "perf"), ps = fs.find(x => x.t === "past");
+    return pf && ps ? `Ohne Zeitangabe geht beides: Perfecto (${pf.f}) und Indefinido (${ps.f}).` : "Ohne Zeitangabe geht beides: Perfecto und Indefinido.";
+  }
   if (!o.tense) return "";
+  const F = o.form ? `${FORM_NAME[o.tense]}: ${o.form}` : FORM_NAME[o.tense];
   const sig = o.text ? pastSignals(o.text).filter(s => s.tense === o.tense) : [];
-  const first = sig.length ? `${sig[0].reason} → ${FORM_NAME[o.tense]}.`
-    : o.tense === "past" ? "comí-Form (Indefinido): abgeschlossene Handlung zu einem vergangenen Zeitpunkt." : "he comido-Form (Perfecto): Zeitraum läuft noch oder reicht bis jetzt.";
+  const first = sig.length ? `${sig[0].reason} → ${F}.`
+    : o.tense === "past" ? `${F}, abgeschlossene Handlung zu einem vergangenen Zeitpunkt.` : `${F}, Zeitraum läuft noch oder reicht bis jetzt.`;
   const note = pastNote(o.inf, o.tense, o.person, o.form);
   return note ? first + " " + note : first;
 }
@@ -4078,7 +4174,7 @@ function whyFor(it, ex){
   if (it.kind === "c"){
     if (it.topic !== "past" && !it.why) return "";
     const h = parseHint(it.hint), ft = formTense(it.answers[0]);
-    return pastWhy({ why: it.why, both: it.both, tense: ft.tense, inf: h.inf, person: h.person != null ? h.person : ft.person, form: it.answers[0], text: it.gap });
+    return pastWhy({ why: it.why, both: it.both, forms: it.answers, tense: ft.tense, inf: h.inf, person: h.person != null ? h.person : ft.person, form: it.answers[0], text: it.gap });
   }
   if (it.kind === "v" && (it.tense === "past" || it.tense === "perf")){ const v = VERBS.find(x => x.id === it.verb); return pastWhy({ tense: it.tense, inf: v && v.inf, person: it.person, form: it.form }); }
   if (it.kind === "s"){
@@ -4129,6 +4225,7 @@ function badOpt(item, o, field){
   if (o.de === item.de || normT(o.es) === normT(item.es)) return true;
   if ((item.alts || []).some(a => normT(a) === normT(o.es))) return true;
   if (sameFamily(item.es, o.es)) return true;
+  if (altEquivalent(item.es, o.es)) return true;
   return false;
 }
 function topPick(scored, n){ scored.sort((a, b) => b.s - a.s); return shuffle(scored.slice(0, Math.max(n, 6))).sort((a, b) => b.s - a.s).slice(0, n).map(x => x.o); }
@@ -4442,7 +4539,7 @@ function vPath(){
    Bei jedem Fehler in normalen Übungen eine kurze Zeile, warum es falsch ist:
    Verbform → falsche Person oder Zeit · Wort → Verwechslung · Satz → welches Wort nicht stimmt. */
 const PERS_NAME = ["ich-Form (yo)", "du-Form (tú)", "er/sie-Form (él/ella/usted)", "wir-Form (nosotros)", "ihr-Form (vosotros)", "sie-Form (ellos/ellas/ustedes)"];
-const TENSE_NAME = { pres: "Präsens", past: "comí-Form (Indefinido)", perf: "he comido-Form (Perfecto)", fut: "Zukunft (ir a)", prog: "Verlaufsform (estar + -ando)" };
+const TENSE_NAME = { pres: "Präsens", past: "Indefinido", perf: "Perfecto", fut: "Zukunft (ir a)", prog: "Verlaufsform (estar + -ando)" };
 const FORM_ALL = {};          // ganze Verbform ohne Akzent → [{verb, inf, tense, person}]
 VERBS.forEach(v => Object.entries(v.tenses).forEach(([t, fs]) => fs && fs.forEach((f, i) => {
   const k = stripAcc(normT(f[1])); (FORM_ALL[k] = FORM_ALL[k] || []).push({ verb: v.id, inf: v.inf, tense: t, person: i });
@@ -4673,7 +4770,7 @@ function vHome(){
       ? mt({ cls: "lg dark hardtile open", attrs: `data-act="nav" data-to="hardmode"`, em: "💎", tt: `Hard Mode`, sub: "offen bis Mitternacht", pct: hm, right: hm + " %", tip: `Für Fortgeschrittene · heute bis Mitternacht offen` })
       : mt({ cls: "lg dark hardtile locked", attrs: `data-act="hardLocked"`, em: "💎", tt: `Hard Mode <span class="lock">🔒</span>`, pct: Math.round(Math.min(xp, HARD_XP) / HARD_XP * 100), right: `noch ${hardLeft()} XP`, tip: `Öffnet sich jeden Tag ab ${HARD_XP} XP` })}
     ${qzTile()}
-    ${mt({ cls: "lg", attrs: `data-act="quiz" data-kind="big" data-id="big"`, em: "🎯", tt: "Vokabeltest", sub: "20 gemischte Fragen", tip: "20 Fragen aus allen Wörtern und Verbformen" })}
+    ${mt({ cls: "lg", attrs: `data-act="quiz" data-kind="big" data-id="big"`, em: "📋", tt: "Vokabeltest", sub: "20 gemischte Fragen", tip: "20 Fragen aus allen Wörtern und Verbformen" })}
     ${mt({ cls: "lg", attrs: `data-act="quiz" data-kind="hard" data-id="hard"`, em: "🔁", tt: "Fehler ausbügeln", sub: hard ? `${hard} offen` : "alles ausgebügelt", right: hard ? `<span class="badge">${hard}</span>` : undefined, tip: hard ? `${hard} ${hard === 1 ? "Fehler" : "Fehler"} offen · 2× richtig, dann weg` : "Keine offenen Fehler", disabled: !hard })}
     ${mt({ cls: "lg startile", attrs: `data-act="quiz" data-kind="stars" data-id="stars"`, em: "⭐", tt: "Gemerkt", sub: starItems().length ? `${starItems().length} ${starItems().length === 1 ? "Aufgabe" : "Aufgaben"}` : "mit ☆ merken", right: starItems().length ? `<span class="badge gold">${starItems().length}</span>` : undefined, tip: starItems().length ? `${starItems().length} gemerkt · nochmal üben` : "Mit ⭐ in einer Übung merken", disabled: !starItems().length })}
     ${fbTile()}
@@ -4688,7 +4785,7 @@ function vHome(){
       ["▶", "Heute üben", "fällige Wiederholungen und neue Wörter"],
       ["🔁", "Fehler ausbügeln", "deine Fehler, bis du sie 2× richtig hast"],
       ["⭐", "Gemerkt", "mit ⭐ markierte Aufgaben nochmal üben"],
-      ["🎯", "Schwachstelle", "kommt ein paar Tage öfter dran, bis es sitzt"],
+      ["📌", "Schwachstelle", "kommt ein paar Tage öfter dran, bis es sitzt"],
       [`<span class="mt-bar"><i style="width:60%"></i></span>`, "Prozent", "wie sicher du ein Thema kannst"],
       ["🎧", "Hör-Übungen", "Schalter aus = nichts wird vorgelesen"]
     ].concat(ONLINE ? [["📝", "Hausaufgaben", "bis zur nächsten Session, ohne XP"], ["🏆", "Rangliste", "XP der Woche, montags geht es neu los"], CL.admin ? ["📬", "Feedback", "Meldungen aus der Gruppe, abhaken wenn erledigt"] : ["✉️", "Feedback", "Fehler oder Ideen direkt an Sven"]] : []).filter(Boolean).map(([e, t, d]) => `<div class="lg-i"><span class="lg-em">${e}</span><span><b>${t}</b> ${d}</span></div>`).join("")}
@@ -4722,7 +4819,7 @@ function vWords(){
   return `<div class="page wide4">${head("Wörter")}
   ${WORD_GROUPS.map(g => `<div class="grp">${esc(g.title)}</div><div class="mgrid c4">${g.cats.map(id => catTile("w", catById("w", id), CAT_ITEMS[id])).join("")}</div>`).join("")}
   <div class="grp">Alles gemischt</div>
-  <div class="mgrid c4">${mt({ cls: "special", attrs: `data-act="nav" data-to="cat" data-kind="all" data-id="all"`, em: "🎯", tt: "Alle Wörter", pct: mastery(WORD_ITEMS), right: mastery(WORD_ITEMS) + " %", tip: "Gemischt aus allen Themen" })}</div></div>`;
+  <div class="mgrid c4">${mt({ cls: "special", attrs: `data-act="nav" data-to="cat" data-kind="all" data-id="all"`, em: "📋", tt: "Alle Wörter", pct: mastery(WORD_ITEMS), right: mastery(WORD_ITEMS) + " %", tip: "Gemischt aus allen Themen" })}</div></div>`;
 }
 function vSentences(){
   return `<div class="page wide4">${head("Sätze")}
@@ -4740,7 +4837,7 @@ function vHardmode(){
   const m = mastery(HARD_ITEMS);
   return `<div class="page wide4">${head("💎 Hard Mode")}
   <div class="statusline" data-tip="Nicht in „Heute üben“ · morgen wieder ab ${HARD_XP} XP"><span>🔓 heute offen</span><span class="mt-bar"><i style="width:${m}%"></i></span><span>${m} % · ${HARD_ITEMS.length} Sätze</span></div>
-  <div class="mgrid c4">${HARD_GRAM.map(gramTile).join("")}${mt({ cls: "hardsub", attrs: `data-act="quiz" data-kind="hardall" data-id="hardall"`, em: "🎯", tt: "Hard-Mode-Test", tip: "15 Fragen aus allen Themen" })}</div></div>`;
+  <div class="mgrid c4">${HARD_GRAM.map(gramTile).join("")}${mt({ cls: "hardsub", attrs: `data-act="quiz" data-kind="hardall" data-id="hardall"`, em: "📋", tt: "Hard-Mode-Test", tip: "15 Fragen aus allen Themen" })}</div></div>`;
 }
 function blockHtml(b){
   let h = `<div class="gblock"><h3>${esc(b.h)}</h3>`;
@@ -4773,7 +4870,7 @@ function vVerbs(){
 function vCat(){
   const { kind, id } = VIEW.params;
   let title, emoji, items, note = null, sub;
-  if (kind === "all"){ title = "Alle Wörter – Test"; emoji = "🎯"; items = WORD_ITEMS; sub = "Übt alle Wörter gemischt. Zählt nicht zusätzlich – es ist derselbe Fortschritt wie in den Themen."; }
+  if (kind === "all"){ title = "Alle Wörter – Test"; emoji = "📋"; items = WORD_ITEMS; sub = "Übt alle Wörter gemischt. Zählt nicht zusätzlich – es ist derselbe Fortschritt wie in den Themen."; }
   else { const c = catById(kind, id); title = c.name; emoji = c.emoji; items = CAT_ITEMS[c.id]; note = c.note; sub = `${items.length} ${kind === "w" ? "Wörter" : "Sätze"}`; }
   const m = mastery(items);
   const learned = items.filter(i => P(i.id).b >= 3).length;
@@ -4919,7 +5016,7 @@ function vSession(){
   const it = ex.item; const isS = it && (it.kind === "s" || it.es.length > 22);
   const sizeCls = it ? (it.kind === "s" ? "s" : (it.es.length > 14 ? "m" : "")) : "";
   const deSize = it ? (it.de.length > 40 ? "s" : it.de.length > 16 ? "m" : "") : "";
-  const badge = (ex.focus ? `<div class="q-sec focus">🎯 Schwachstelle</div>` : "") + (ex.isNew && !ex.retry ? `<div class="badge-new">NEU</div>` : "") + (isHard(it) ? `<div class="q-sec hard">💎 Hard Mode${it.sec ? " · " + esc(it.sec) : ""}</div>` : it && it.sec ? `<div class="q-sec">Abschnitt: ${esc(it.sec)}</div>` : "");
+  const badge = (ex.focus ? `<div class="q-sec focus">📌 Schwachstelle</div>` : "") + (ex.isNew && !ex.retry ? `<div class="badge-new">NEU</div>` : "") + (isHard(it) ? `<div class="q-sec hard">💎 Hard Mode${it.sec ? " · " + esc(it.sec) : ""}</div>` : it && it.sec ? `<div class="q-sec">Abschnitt: ${esc(it.sec)}</div>` : "");
   const tips = it ? tipsFor(it.es) : [];
   const tipHtml = tips.length ? `<div class="tips">${tips.map(t => `<div class="tip">💡 ${t}</div>`).join("")}</div>` : "";
   const revealHtml = it ? `<div class="reveal"><div class="es ${isS ? "s" : ""}">${esc(it.es)}</div><div class="pr">${esc(it.pron)}</div><div style="display:flex;gap:10px;align-items:center">${spk(it.say, "sm")}<button class="slow" data-act="say" data-text="${esc(it.say)}" data-slow="1">🐢 langsam</button></div>${whyLine(whyFor(it, ex))}</div>` : "";
@@ -6058,9 +6155,10 @@ function qzTile(){
    Keine XP. Abgeben = fest (Firestore homework/{id}/answers/{uid}, nur einmal anlegen, kein Ändern).
    Lösungen stehen nur im Code und erscheinen erst in Svens Auswertung (Live Session, Bildschirm teilen). */
 const HW = { mine: undefined, subs: null, at: 0, draft: null, confirm: false, sending: false, ev: { i: 0, show: false, res: false } };
-function hwCur(){ return HOMEWORK.length ? HOMEWORK[HOMEWORK.length - 1] : null; }
+function hwCur(){ const pin = window.__HW_PIN && HOMEWORK.find(h => h.id === window.__HW_PIN); return pin || (HOMEWORK.length ? HOMEWORK[HOMEWORK.length - 1] : null); }   // __HW_PIN nur für Tests
 function hwOn(){ return ONLINE && CL.user && !!hwCur(); }
-function hwKeys(h){ const out = []; h.parts.forEach(p => p.items.forEach((it, i) => out.push({ key: p.id + (i + 1), p, it, i }))); return out; }
+/* k.p = Teil mit der Art dieser Aufgabe (gemischte Teile: Aufgabe bringt „type“ und „help“ mit), k.part = der Teil selbst */
+function hwKeys(h){ const out = []; h.parts.forEach(p => p.items.forEach((it, i) => out.push({ key: p.id + (i + 1), p: it.type ? Object.assign({}, p, { type: it.type, help: it.help != null ? it.help : p.help }) : p, part: p, it, i }))); return out; }
 function hwDraftKey(){ return "esv_hw_" + hwCur().id + "_" + CL.uid; }
 function hwDraft(){
   if (HW.draft && HW.draft._id === hwCur().id + CL.uid) return HW.draft;
@@ -6124,7 +6222,9 @@ function hwItemHtml(k, ro){
     body = `<div class="hw-p">${esc(it.de || it.p)}</div>${hint}<div class="slots hw-slots">${placed.map((bi, j) => `<button class="chip" data-act="hwUnplace" data-k="${k.key}" data-j="${j}" ${dis}>${esc(bank[bi])}</button>`).join("")}</div>
       ${ro ? "" : `<div class="bank">${bank.map((t, bi) => `<button class="chip ${placed.includes(bi) ? "used" : ""}" data-act="hwPlace" data-k="${k.key}" data-b="${bi}">${esc(t)}</button>`).join("")}</div>`}`;
   }
-  return `<div class="hw-item" id="hw-${k.key}"><span class="hw-n">${k.i + 1}</span><div class="hw-b">${body}</div></div>`;
+  if (p.type === "vocab") return `<div class="hw-vrow" id="hw-${k.key}"><span class="hw-n">${k.i + 1}</span><span class="hw-vde">${it.time ? `<span class="hw-vt">${esc(it.time)}</span>` : ""}<span>${esc(it.p)}${it.hint ? ` <span class="hw-vh">${esc(it.hint)}</span>` : ""}</span></span>${inp("Spanisch …")}</div>`;
+  const ih = it.type && it.help ? `<div class="hw-ihelp">${esc(it.help)}</div>` : "";
+  return `<div class="hw-item" id="hw-${k.key}"><span class="hw-n">${k.i + 1}</span><div class="hw-b">${ih}${body}</div></div>`;
 }
 function hwAnswered(d, k){ const v = d[k.key]; return Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && String(v).trim() !== ""; }
 function vHw(){
@@ -6138,7 +6238,7 @@ function vHw(){
   const n = keys.filter(k => hwAnswered(d, k)).length;
   const top = ro ? `<div class="card hw-done">✅ <b>Abgegeben${HW.mine.submitted ? " am " + esc(fbDate(HW.mine.submitted)) : ""}</b><div class="small muted">Die Lösungen besprecht ihr in der nächsten Session.</div></div>`
     : `<div class="card hw-intro"><b>${esc(h.title)}</b><span class="muted small">${esc(h.minutes)} · ohne XP · Abgeben = fest</span><span class="hw-prog" id="hwprog">${n} / ${keys.length}</span></div>`;
-  const parts = h.parts.map(p => `<div class="grp">${esc(p.id)} · ${esc(p.title)}</div><div class="card hw-part">${p.help ? `<div class="hw-help">${esc(p.help)}</div>` : ""}${keys.filter(k => k.p === p).map(k => hwItemHtml(k, ro)).join("")}</div>`).join("");
+  const parts = h.parts.map(p => `<div class="grp">${esc(p.id)} · ${esc(p.title)}</div><div class="card hw-part ${p.type === "vocab" ? "hw-vocab" : ""}">${p.help ? `<div class="hw-help">${esc(p.help)}</div>` : ""}${keys.filter(k => k.part === p).map(k => hwItemHtml(k, ro)).join("")}</div>`).join("");
   const foot = ro || CL.admin ? "" : HW.confirm
     ? `<div class="card hw-confirm"><b>Wirklich abgeben?</b><span class="small muted">${keys.length - n ? `${keys.length - n} Aufgaben sind noch leer. ` : ""}Danach kannst du nichts mehr ändern.</span><div class="btns"><button class="btn" data-act="hwSubmit" ${HW.sending ? "disabled" : ""}>${HW.sending ? "Sendet …" : "Ja, abgeben"}</button><button class="btn-ghost" data-act="hwNo">Noch nicht</button></div></div>`
     : `<div class="hw-foot"><button class="btn-hero" data-act="hwAsk">✅ Abgeben</button></div>`;
@@ -6151,9 +6251,129 @@ function vHwAdmin(){
     <div class="card qz-board">${HW.subs ? Object.entries(names).map(([u, n]) => hwNameRow(u, n)).join("") : `<span class="muted">Lädt …</span>`}</div>
     <div class="btns hw-adm"><button class="btn" data-act="hwEval">📊 Auswerten</button><button class="btn-ghost" data-act="hwResult">🏁 Ergebnis</button>${h.parts.some(p => p.type === "free") ? `<button class="btn-ghost" data-act="hwCopy">📋 Texte kopieren</button>` : ""}<button class="btn-ghost" data-act="hwPreview">👀 Aufgaben ansehen</button><button class="btn-ghost" data-act="hwReload">↻</button></div></div>`;
 }
+/* ================= 🔎 FORMEN ERKENNEN & FEHLER ERKLÄREN in der Hausaufgaben-Auswertung (08.12.2026) =================
+   Regelmäßige Verben werden aus dem Infinitiv gebildet (Präsens, Indefinido, Perfecto), unregelmäßige kommen aus den Verb-Tabellen.
+   So kann die Auswertung sagen: „limpiamos ist Präsens oder Indefinido (wir-Form). Gesucht: Perfecto, hemos limpiado …“.
+   Findet die App keinen klaren Grund, steht nichts da. */
+const PERS_SHORT = ["ich-Form", "du-Form", "er/sie-Form", "wir-Form", "ihr-Form", "sie-Form (Mehrzahl)"];
+const REG_END = {
+  ar: { pres: ["o", "as", "a", "amos", "áis", "an"], past: ["é", "aste", "ó", "amos", "asteis", "aron"], part: "ado" },
+  er: { pres: ["o", "es", "e", "emos", "éis", "en"], past: ["í", "iste", "ió", "imos", "isteis", "ieron"], part: "ido" },
+  ir: { pres: ["o", "es", "e", "imos", "ís", "en"], past: ["í", "iste", "ió", "imos", "isteis", "ieron"], part: "ido" } };
+const CONJ_CACHE = {};
+function conjForms(inf){
+  inf = normT(inf || ""); if (!inf) return [];
+  if (CONJ_CACHE[inf]) return CONJ_CACHE[inf];
+  const out = [], v = VERBS.find(x => normT(x.inf) === inf);
+  if (v) Object.entries(v.tenses).forEach(([t, fs]) => fs && fs.forEach((f, i) => out.push({ form: normT(f[1]), tense: t, person: i })));
+  else {
+    const g = inf.slice(-2), st = inf.slice(0, -2), E = REG_END[g];
+    if (E){
+      ["pres", "past"].forEach(t => E[t].forEach((e, i) => {
+        let s = st;
+        if (t === "past" && i === 0 && g === "ar"){ if (/c$/.test(st)) s = st.slice(0, -1) + "qu"; else if (/g$/.test(st)) s = st + "u"; else if (/z$/.test(st)) s = st.slice(0, -1) + "c"; }
+        out.push({ form: s + e, tense: t, person: i });
+      }));
+      const part = PART_IRR[inf] || st + E.part;
+      HABER_F.forEach((h, i) => out.push({ form: h + " " + part, tense: "perf", person: i }));
+    }
+  }
+  return (CONJ_CACHE[inf] = out);
+}
+function formHits(word, inf){ const k = stripAcc(normT(word).replace(PRON_WORDS, "")); return conjForms(inf).filter(f => stripAcc(f.form) === k); }
+/* Infinitiv aus einer Form erraten, wenn kein Hinweis da ist (Tabellen, dann regelmäßige -ar-Formen) */
+function guessInf(...words){
+  for (const w of words){ const f = formOf(w); if (f) return f[0].inf; }
+  for (const w of words){ const sp = sentPast(w); if (sp && sp.inf) return sp.inf; }
+  for (const w of words){
+    const t = normT(w).replace(PRON_WORDS, "").split(" "), last = t[t.length - 1] || "";
+    if (t.length === 2 && HABER_F.includes(t[0]) && /ado$/.test(last)) return last.replace(/ado$/, "ar");
+  }
+  return null;
+}
+/* Verbform gegen Lösung: was ist anders? text = Aufgabensatz (für das Signalwort) */
+function formDiag(given, sol, inf, person, text){
+  inf = inf || guessInf(sol, given); if (!inf) return "";
+  const g = normT(given).replace(PRON_WORDS, ""), solF = normT(sol).replace(PRON_WORDS, "");
+  if (!g || stripAcc(g) === stripAcc(solF)) return "";
+  const sh = formHits(solF, inf); if (!sh.length) return "";
+  const sigs = pastSignals(text || "");
+  const target = sh.find(x => (person == null || x.person === person) && (!sigs.length || x.tense === sigs[0].tense))
+    || sh.find(x => person == null || x.person === person) || sh[0];
+  const why = sigs.find(s => s.tense === target.tense), tail = why ? ` (${why.reason})` : "";
+  const hits = formHits(g, inf);
+  if (!hits.length){
+    if (target.tense === "past" && target.person === 4 && /stes$/.test(stripAcc(g))) return `„${g}“ gibt es nicht. ihr-Form im Indefinido: ${solF}.`;
+    const other = formOf(g); if (other && normT(other[0].inf) !== normT(inf)) return `„${g}“ gehört zu ${other[0].inf}. Gesucht: ${inf}, ${solF}.`;
+    return "";
+  }
+  if (hits.some(h => h.tense === target.tense && h.person === target.person)) return "";
+  const sameT = hits.filter(h => h.tense === target.tense);
+  if (sameT.length) return `„${g}“ ist die ${PERS_SHORT[sameT[0].person]}. Gesucht: ${PERS_SHORT[target.person]}, ${solF}.`;
+  const tn = [...new Set(hits.map(h => TENSE_NAME[h.tense]))], ps = [...new Set(hits.map(h => h.person))];
+  return `„${g}“ ist ${tn.join(" oder ")}${ps.length === 1 ? ` (${PERS_SHORT[ps[0]]})` : ""}. Gesucht: ${TENSE_NAME[target.tense]}, ${solF}${tail}.`;
+}
+/* Wörter-Verwechslung über die Vokabeln der App */
+const ART_RE = /^(el|la|los|las|un|una|unos|unas)\s+/;
+const deBare = s => String(s || "").replace(/^(der|die|das|ein|eine)\s+/i, "");
+const VOC_KEY = {};
+WORD_ITEMS.forEach(w => { const k = stripAcc(normT(w.es).replace(ART_RE, "")); if (k && !VOC_KEY[k]) VOC_KEY[k] = { es: w.es, de: w.de }; });
+function wordConf(given, sol){
+  const g = VOC_KEY[stripAcc(normT(given).replace(ART_RE, ""))], s = VOC_KEY[stripAcc(normT(sol).replace(ART_RE, ""))];
+  return g && s && g !== s ? `„${normT(given).replace(ART_RE, "")}“ heißt ${deBare(g.de)}. ${deBare(s.de)}: ${s.es}.` : "";
+}
+/* 📚 Vokabel prüfen: Artikel gehört dazu. Ohne Artikel = richtig mit Zusatz, falscher Artikel = falsch */
+function vocabCheck(it, input){
+  const got = normT(input), gm = got.match(ART_RE), gNoun = stripAcc(got.replace(ART_RE, ""));
+  if (gm && !it.a.some(x => stripAcc(normT(x)) === stripAcc(got))){
+    for (const a of it.a){
+      const am = normT(a).match(ART_RE);
+      if (am && am[1] !== gm[1] && stripAcc(normT(a).replace(ART_RE, "")) === gNoun)
+        return { res: "wrong", sol: a, why: `${normT(a).replace(ART_RE, "")} ist ${/^(la|las|una|unas)$/.test(am[1]) ? "weiblich" : "männlich"}: ${normT(a)}.` };
+    }
+  }
+  // ohne Artikel: richtig mit Zusatz (vor checkText, das „el“ sonst als Pronomen „él“ wegließe)
+  if (!gm && !it.a.some(x => stripAcc(normT(x)) === stripAcc(got))) for (const a of it.a){
+    const am = normT(a).match(ART_RE); if (!am) continue;
+    const rr = checkText([normT(a).replace(ART_RE, "")], got);
+    if (rr.res !== "wrong") return { res: "alt", sol: a, hint: `Artikel: ${am[1]}${rr.res === "accent" ? " · Akzent" : ""}` };
+  }
+  return checkText(it.a, input);
+}
+/* Erklärung für eine falsche Antwort in der Auswertung (leer, wenn kein klarer Grund) */
+function hwErrWhy(k, t){
+  const { p, it } = k; if (t == null || String(t).trim() === "") return "";
+  try {
+    const sol = p.type === "mc" ? it.o[it.c] : it.a[0], h = parseHint(it.hint);
+    if (p.type === "vocab"){
+      const vc = vocabCheck(it, t); if (vc.why) return vc.why;
+      if (h.inf) return formDiag(t, sol, h.inf, h.person, (it.why || "") + " " + sol);
+      const g = VOC_KEY[stripAcc(normT(t).replace(ART_RE, ""))];
+      return g && stripAcc(normT(g.es)) !== stripAcc(normT(sol).replace(ART_RE, "")) ? `„${normT(t).replace(ART_RE, "")}“ heißt ${deBare(g.de)}. ${deBare(it.p)}: ${sol}.` : "";
+    }
+    if (p.type === "cloze" || (p.type === "mc" && /___/.test(it.p))) return formDiag(t, sol, h.inf, h.person, it.p) || wordConf(t, sol);
+    const cands = p.type === "mc" ? [sol] : it.a;
+    const { wrong, missing } = wordDiff(t, cands);
+    if (!wrong.length && !missing.length) return "Die Wörter stimmen, aber die Reihenfolge nicht.";
+    // „he limpiado“ ↔ „limpié“: haber + Partizip als ein Wort behandeln
+    const join = a => a.length === 2 && HABER_F.map(stripAcc).includes(stripAcc(normT(a[0]))) ? [a.join(" ")] : a;
+    const W = join(wrong), M = join(missing);
+    if (W.length === 1 && M.length === 1) return formDiag(W[0], M[0], null, null, cands[0]) || wordConf(W[0], M[0]) || `„${W[0]}“ stimmt nicht, richtig: „${M[0]}“.`;
+    if (wrong.length + missing.length <= 4) return sentDiag(t, cands);
+    return "";
+  } catch (e) { return ""; }
+}
+/* Wort-Zuordnung (längste gemeinsame Folge) als Paare [i, j] */
+function lcsPairs(a, b){
+  const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const pairs = []; let i = 0, j = 0;
+  while (i < n && j < m){ if (a[i] === b[j]){ pairs.push([i, j]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return pairs;
+}
 /* ---------- Auswertung (nur Sven, Bildschirm teilen) – überarbeitet 01.12.2026 ---------- */
 const HW_HOW = { cloze: ["✍️", "eintippen"], translate: ["✍️", "eintippen"], mc: ["👆", "4 Möglichkeiten antippen"], order: ["🧩", "Wortkacheln antippen"],
-  fix: ["🔧", "eintippen"], dictation: ["🎧", "anhören und eintippen"], free: ["📝", "frei schreiben"] };
+  fix: ["🔧", "eintippen"], dictation: ["🎧", "anhören und eintippen"], free: ["📝", "frei schreiben"], vocab: ["📚", "eintippen"] };
 function hwAnsRaw(s, k){ return (s.answers || {})[k.key]; }
 function hwAnsText(s, k){
   const v = hwAnsRaw(s, k), { p, it } = k;
@@ -6168,7 +6388,7 @@ function hwResult(s, k){
   if (p.type === "free" || v === HW_SKIP) return null;
   if (p.type === "mc") return v === it.c ? { ok: true, res: "exact" } : { ok: false, res: "wrong" };
   const t = hwAnsText(s, k); if (t === null) return { ok: false, res: "empty" };
-  const r = checkText(it.a, t); return { ok: r.res !== "wrong", res: r.res, hint: r.hint };
+  const r = p.type === "vocab" ? vocabCheck(it, t) : checkText(it.a, t); return { ok: r.res !== "wrong", res: r.res, hint: r.hint };
 }
 const RES_NOTE = { accent: "Akzent", typo: "Tippfehler", alt: "geht auch" };
 /* Wort-für-Wort-Vergleich: Wörter der Antwort, die zur nächsten Lösung nicht passen, rot unterstreichen */
@@ -6181,10 +6401,31 @@ function lcsMask(a, b){
   while (i < n && j < m){ if (a[i] === b[j]){ keep[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
   return { keep, len: L[0][0] };
 }
+/* 08.12.2026: erst Wörter zuordnen (längste gemeinsame Folge), dann nur markieren, was fehlt, zu viel ist oder anders ist.
+   Groß/klein, Satzzeichen, ¿ und ¡ sind kein Fehler. Fehlender Akzent: nur dezent gepunktet („Akzent fehlt“). */
 function diffHtml(ans, sols){
   const at = wordToks(ans), ak = at.map(wordKey);
-  let best = null; sols.forEach(sol => { const r = lcsMask(ak, wordToks(sol).map(wordKey)); if (!best || r.len > best.len) best = r; });
-  return at.map((w, i) => best.keep[i] ? esc(w) : `<u class="ev-bad">${esc(w)}</u>`).join(" ");
+  let best = null;
+  sols.forEach(sol => { const st = wordToks(sol), pairs = lcsPairs(ak, st.map(wordKey)); if (!best || pairs.length > best.pairs.length) best = { pairs, st }; });
+  const pa = new Map(best.pairs.map(([i, j]) => [i, j]));
+  const plain = w => normT(w.replace(/[¿?¡!.,;:«»"“”]/g, ""));
+  // Lösungswörter ohne Partner: zwischen zwei zugeordneten Wörtern. Stehen dort gleich viele falsche Wörter der Antwort,
+  // wurde nur ausgetauscht (rot unterstrichen reicht). Fehlen mehr, kommt ein ‸ mit „Fehlt: …“.
+  const missBefore = {};
+  const anchors = [[-1, -1]].concat(best.pairs, [[at.length, best.st.length]]);
+  for (let n = 0; n + 1 < anchors.length; n++){
+    const [a0, b0] = anchors[n], [a1, b1] = anchors[n + 1];
+    const extraA = a1 - a0 - 1, gapS = best.st.slice(b0 + 1, b1).map(w => w.replace(/[¿?¡!.,;:«»"“”]/g, ""));
+    if (gapS.length > extraA) missBefore[a0 + 1 + extraA] = gapS.slice(extraA);
+  }
+  const caret = i => missBefore[i] ? `<span class="ev-miss" title="Fehlt: ${esc(missBefore[i].join(" "))}">‸</span>` : "";
+  const out = at.map((w, i) => {
+    let h;
+    if (!pa.has(i)) h = `<u class="ev-bad">${esc(w)}</u>`;
+    else { const sw = best.st[pa.get(i)]; h = plain(w) !== plain(sw) ? `<span class="ev-acc" title="${stripAcc(plain(w)) === plain(w) ? "Akzent fehlt" : "Akzent"}: ${esc(plain(sw))}">${esc(w)}</span>` : esc(w); }
+    return caret(i) + h;
+  });
+  return out.join(" ") + (missBefore[at.length] ? " " + caret(at.length) : "");
 }
 /* freier Text: he comido-Formen blau, comí-Formen grün, Signalwörter unterstrichen (hilft beim Lesen, wertet nicht) */
 const FREE_STOP = new Set(["cafe", "aqui", "alli", "asi", "tambien", "esta", "mas", "quiza", "sofa", "mama", "papa", "jamas", "ademas", "despues", "segun", "tu", "el", "si", "mi", "que", "cuando", "donde", "como", "bebe", "menu", "champu", "esqui", "este", "de", "se", "te", "fe", "rubi", "ahi", "alla", "aca", "hoy", "ayer"]);
@@ -6221,7 +6462,7 @@ function freeHtml(text){
 function freeTally(text, need){
   const rs = freeMarks(text); const n = { perf: rs.filter(r => r.cls === "perf").length, past: rs.filter(r => r.cls === "past").length };
   const part = (key, lab) => { const want = need && need[key]; const ok = !want || n[key] >= want; return `<span class="${ok ? "ok" : "bad"}">${lab} ${n[key]}× ${ok ? "✓" : "✗"}${want && !ok ? ` (${want}× verlangt)` : ""}</span>`; };
-  return `<div class="fx-tally">${part("perf", "he comido-Form")} · ${part("past", "comí-Form")}</div>`;
+  return `<div class="fx-tally">${part("perf", "Perfecto")} · ${part("past", "Indefinido")}</div>`;
 }
 function hwFreeText(h){
   const subs = (HW.subs || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
@@ -6237,13 +6478,20 @@ async function hwCopyTexts(){
   try { await navigator.clipboard.writeText(txt); toast("📋 Texte kopiert – im Projekt-Chat einfügen"); }
   catch (e){ const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("📋 Texte kopiert"); } catch (e2) { toast("Kopieren ging nicht"); } ta.remove(); }
 }
+/* Fehler finden: nach „Lösung zeigen“ das falsche Wort im Satz rot markieren */
+function fixMarkHtml(wrongSent, sols){
+  const wt = wordToks(wrongSent), wk = wt.map(wordKey); let best = null;
+  sols.forEach(sol => { const pairs = lcsPairs(wk, wordToks(sol).map(wordKey)); if (!best || pairs.length > best.length) best = pairs; });
+  const keep = new Set(best.map(([i]) => i));
+  return wt.map((w, i) => keep.has(i) ? esc(w) : `<u class="ev-bad">${esc(w)}</u>`).join(" ");
+}
 function hwTaskHtml(k, show){
   const { p, it } = k; const sol = p.type === "mc" ? it.o[it.c] : (it.a || [""])[0];
   const hint = it.hint ? `<div class="q-hint">${esc(it.hint)}</div>` : "";
   const de = it.de && p.type !== "order" ? `<div class="hw-de">${esc(it.de)}</div>` : "";
   let task = "";
-  if (p.type === "cloze" || (p.type === "mc" && /___/.test(it.p))) task = `<div class="ev-p es">${esc(it.p).replace("___", `<span class="gap">___</span>`)}</div>${hint}${de}`;
-  else if (p.type === "fix") task = `<div class="ev-p es"><s class="ev-wrong">${esc(it.p)}</s></div>${hint}${de}`;
+  if (p.type === "cloze" || (p.type === "mc" && /___/.test(it.p))) task = `<div class="ev-p es">${esc(it.p).replace("___", show ? `<span class="gap ok">${esc(sol)}</span>` : `<span class="gap">___</span>`)}</div>${hint}${de}`;
+  else if (p.type === "fix") task = `<div class="ev-p es"><span class="ev-tag">Satz mit Fehler</span> ${show ? fixMarkHtml(it.p, it.a) : esc(it.p)}</div>${hint}${de}`;
   else if (p.type === "dictation") task = `<div class="ev-p">${spk(it.say, "md")} <button class="slow" data-act="say" data-text="${esc(it.say)}" data-slow="1">🐢</button>${show ? ` <span class="es">${esc(it.say)}</span>` : ""}</div>`;
   else if (p.type === "order") task = `<div class="ev-p">${esc(it.de || it.p)}</div>${hint}<div class="bank ev-bank">${hwOrderBankFor(k.key, it.a[0], "eval").map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>`;
   else task = `<div class="ev-p">${esc(it.p)}</div>${hint}${de}`;
@@ -6253,17 +6501,44 @@ function hwTaskHtml(k, show){
 function vHwResult(h){
   const keys = hwKeys(h); const subs = (HW.subs || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
   const rows = subs.map(s => {
-    let ok = 0, all = 0; const per = h.parts.filter(p => p.type !== "free").map(p => {
-      let o = 0, a = 0; keys.filter(k => k.p === p).forEach(k => { const r = hwResult(s, k); if (!r) return; a++; if (r.ok) o++; });
+    let ok = 0, all = 0; const per = h.parts.filter(p => p.type !== "free" || p.items.some(it => it.type && it.type !== "free")).map(p => {
+      let o = 0, a = 0; keys.filter(k => k.part === p).forEach(k => { const r = hwResult(s, k); if (!r) return; a++; if (r.ok) o++; });
       ok += o; all += a; return a ? `${p.id} ${o}/${a}` : `${p.id} –`;
     });
     const pct = all ? Math.round(ok / all * 100) : 0;
     return `<div class="ev-res"><div class="ev-res-top"><b>${esc(s.name)}</b><span class="ev-score">${ok} / ${all} richtig</span></div><div class="bar ev-bar"><i style="width:${pct}%"></i></div><div class="ev-parts">${per.join(" · ")}</div></div>`;
   }).join("");
   const n = keys.filter(k => k.p.type !== "free").length;
-  return `<div class="page hw-page wide">${head("🏁 Ergebnis", `${h.title} · ${n} Aufgaben, freier Text zählt nicht`)}
+  return `<div class="page hw-page wide">${head("🏁 Ergebnis", `${h.title} · ${n} Aufgaben${h.parts.some(p => p.type === "free") ? ", freier Text zählt nicht" : ""}`)}
     <div class="card ev-list">${rows || `<span class="muted">Noch keine Abgaben</span>`}</div>
     <div class="qz-foot"><button class="btn-ghost" data-act="evBack">‹ Zur Auswertung</button></div></div>`;
+}
+/* 📚 Vokabel-Teil: ein Bildschirm pro Teil. Zeilen = Vokabeln, Spalten = Personen, „Lösungen zeigen“ deckt alles auf (Svens Wahl 08.12.2026) */
+function vHwVocabEval(h, keys, i, subs){
+  const p = keys[i].part, first = keys.findIndex(x => x.part === p), mine = keys.filter(x => x.part === p), end = first + mine.length, show = HW.ev.show;
+  const tip = HW.ev.tip || "";
+  let tipLine = "";
+  const rows = mine.map(k => {
+    const { it } = k, sol = it.a[0];
+    const cells = subs.map(su => {
+      const t = hwAnsText(su, k), r = show ? hwResult(su, k) : null, id = k.key + "|" + su.uid;
+      const ew = r && !r.ok && t !== null ? hwErrWhy(k, t) : "";
+      if (ew && tip === id) tipLine = `<div class="ev-why ev-tipline">🔎 <b>${esc(su.name)}</b>, ${esc(it.p)}: ${esc(ew)}</div>`;
+      const note = r && r.ok ? (r.res === "alt" && r.hint ? r.hint : RES_NOTE[r.res] || "") : "";
+      return `<td class="ev-vc ${r ? (r.ok ? "ok" : "bad") : ""} ${ew ? "has-why" : ""}" ${ew ? `data-tip="${esc(ew)}" data-act="evTip" data-c="${esc(id)}"` : ""}>`
+        + (t === null ? `<span class="muted">–</span>` : `<span class="es">${esc(t)}</span>`)
+        + (r ? ` <b class="${r.ok ? "ok" : "bad"}">${r.ok ? "✓" : "✗"}</b>${note ? `<div class="ev-note">${esc(note)}</div>` : ""}${ew ? `<span class="ev-i">🔎</span>` : ""}` : "") + `</td>`;
+    }).join("");
+    const why = hwWhy(p, it);
+    const solCell = show ? `<td class="ev-vsol"><b class="es">${esc(sol)}</b>${it.a.length > 1 ? `<div class="ev-note">Auch richtig: ${it.a.slice(1).map(esc).join(" · ")}</div>` : ""}${why ? `<div class="ev-vwhy">💡 ${whyText(why)}</div>` : ""}</td>` : "";
+    return `<tr><td class="ev-vde"><span class="hw-n">${k.i + 1}</span><span><span>${it.time ? `<span class="hw-vt">${esc(it.time)}</span> · ` : ""}${esc(it.p)}</span>${it.hint ? `<span class="hw-vh">${esc(it.hint)}</span>` : ""}</span></td>${cells}${solCell}</tr>`;
+  }).join("");
+  const last = end >= keys.length;
+  return `<div class="page hw-page wide">${head("📊 Auswertung", `${p.id} · ${first + 1}–${end} / ${keys.length}`)}
+    <div class="card ev-q"><div class="ev-kind">${esc(p.id)} · 📚 ${esc(p.title)} · eintippen</div>${p.help ? `<div class="ev-help">${esc(p.help)}</div>` : ""}</div>
+    <div class="card ev-vwrap"><table class="ev-vt"><thead><tr><th></th>${subs.map(su => `<th>${esc(su.name)}</th>`).join("")}${show ? "<th>Lösung</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${show ? tipLine : ""}
+    <div class="qz-foot"><button class="btn-ghost" data-act="evPrev" ${first ? "" : "disabled"}>‹ Zurück</button><button class="btn" data-act="evShow">${show ? "Lösungen ausblenden" : "Lösungen zeigen"}</button>${last ? `<button class="btn-ghost" data-act="evResult">🏁 Ergebnis ›</button>` : `<button class="btn-ghost" data-act="evNext">Weiter ›</button>`}</div></div>`;
 }
 function vHwEval(){
   if (!CL.admin) return vHome();
@@ -6271,6 +6546,7 @@ function vHwEval(){
   const h = hwCur(); if (HW.ev.res) return vHwResult(h);
   const keys = hwKeys(h); const i = Math.max(0, Math.min(HW.ev.i, keys.length - 1)); const k = keys[i];
   const subs = (HW.subs || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  if (k.p.type === "vocab") return vHwVocabEval(h, keys, i, subs);
   const { p, it } = k; const show = HW.ev.show;
   const sol = p.type === "mc" ? it.o[it.c] : it.a[0];
   const gapped = p.type === "cloze" || (p.type === "mc" && /___/.test(it.p));
@@ -6289,6 +6565,9 @@ function vHwEval(){
         + (fx ? `<button class="btn-ghost sm" data-act="evFix" data-n="${esc(s.name)}">✏️ Korrektur</button>${open ? `<div class="ev-fix"><div class="es">${esc(fx.text || "")}</div>${(fx.notes || []).map(n => `<div class="small">• ${esc(n)}</div>`).join("")}</div>` : ""}` : "");
     }
     else a = show && r && !r.ok && p.type !== "mc" ? `<span class="es">${diffHtml(t, it.a)}</span>` : `<span class="${p.type === "mc" ? "" : "es"}">${esc(t)}</span>`;
+    const ew = show && r && !r.ok && t !== null ? hwErrWhy(k, t) : "";
+    if (show && r && r.ok && r.res === "alt" && r.hint) a += `<div class="ev-why">${esc(r.hint)}</div>`;
+    if (ew) a += `<div class="ev-why">🔎 ${esc(ew)}</div>`;
     return `<div class="ev-row ${cls}"><span class="ev-n">${esc(s.name)}</span><span class="ev-a ${p.type === "free" ? "free" : ""}">${a}</span>${p.type === "free" ? "" : mark}</div>`;
   }).join("");
   const why = hwWhy(p, it), note = it.note || "";
@@ -6328,14 +6607,20 @@ const HW_ACTIONS = {
   hwResult: () => { HW.ev = { i: 0, show: false, res: true }; hwLoad(true); go("hweval"); },
   hwPreview: () => go("hw", { preview: true }),
   hwReload: () => hwLoad(true),
-  evPrev: () => { HW.ev.i--; HW.ev.show = false; render(); },
+  evPrev: () => { const keys = hwKeys(hwCur()); let i = Math.max(0, Math.min(HW.ev.i, keys.length - 1));
+    if (keys[i] && keys[i].p.type === "vocab") i = keys.findIndex(x => x.part === keys[i].part);
+    i--; if (keys[i] && keys[i].p.type === "vocab") i = keys.findIndex(x => x.part === keys[i].part);
+    HW.ev.i = Math.max(0, i); HW.ev.show = false; HW.ev.tip = ""; render(); },
+  evTip: el => { HW.ev.tip = HW.ev.tip === el.dataset.c ? "" : el.dataset.c; render(); },
   evResult: () => { HW.ev.res = true; render(); window.scrollTo(0, 0); },
   evBack: () => { HW.ev.res = false; render(); },
   evFix: el => { HW.ev.fix = HW.ev.fix || {}; HW.ev.fix[el.dataset.n] = !HW.ev.fix[el.dataset.n]; render(); },
   hwCopy: () => hwCopyTexts(),
   hwNsSkip: el => { const d = hwDraft(); d[el.dataset.k] = HW_SKIP; NOSND.show = null; NOSND.last = null; hwSaveDraft(); render(); },
   hwNsUndo: el => { const d = hwDraft(); delete d[el.dataset.k]; hwSaveDraft(); render(); },
-  evNext: () => { HW.ev.i++; HW.ev.show = false; render(); },
+  evNext: () => { const keys = hwKeys(hwCur()); const k = keys[Math.max(0, Math.min(HW.ev.i, keys.length - 1))];
+    HW.ev.i = k && k.p.type === "vocab" ? keys.findIndex(x => x.part === k.part) + k.part.items.length : HW.ev.i + 1;
+    HW.ev.show = false; HW.ev.tip = ""; render(); },
   evShow: () => { HW.ev.show = !HW.ev.show; render(); }
 };
 document.addEventListener("input", e => {
